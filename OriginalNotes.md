@@ -539,7 +539,8 @@ newDate.isBefore(LocalDateTime.*now*().truncatedTo(ChronoUnit.*MINUTES*))
 -   USING Calendar
 
 -   
-![image](https://user-images.githubusercontent.com/26972590/165259065-6764a18f-d981-4e6e-8cc5-3404d7c193ef.png)
+![image](https://user-images.githubusercontent.com/26972590/165259340-4c3ac82e-8a6a-4167-83fd-cb067de16100.png)
+
 
 
 -   Using Java8 Instant
