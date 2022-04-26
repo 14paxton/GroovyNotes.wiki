@@ -538,8 +538,9 @@ newDate.isBefore(LocalDateTime.*now*().truncatedTo(ChronoUnit.*MINUTES*))
 
 -   USING Calendar
 
--   ![](/Users/bpaxton/WebstormProjects/core-client/media/image2.png){width="5.40625in"
-    height="1.5625in"}
+-   
+![image](https://user-images.githubusercontent.com/26972590/165259065-6764a18f-d981-4e6e-8cc5-3404d7c193ef.png)
+
 
 -   Using Java8 Instant
 
