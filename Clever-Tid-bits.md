@@ -6,3 +6,6 @@
 
 ## HTTP Builder get binary stream
 <a href="https://gist.github.com/14paxton/58da1e0c108fa527c5ec1a770eefa683"> bin stream </a>
+
+## Use HTTP builder to add attachment to an email from an S3 bucket
+<a href="https://gist.github.com/14paxton/1fa8f703b708b9488408c9217a83b3a9"> http builder </a>
