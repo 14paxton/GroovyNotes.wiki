@@ -1,2 +1,8 @@
 ## Use Comparator
 <a href="https://gist.github.com/14paxton/200b5a1a081f66cf4df5de739ef2cc24" > comparator for 2 merged lists </a>
+
+## Re-group and spread map into new map
+<a href="https://gist.github.com/14paxton/8d0b6b33f2023fa2dff3fdd51364f8db"> create new map by conditions </a>
+
+## HTTP Builder get binary stream
+<a href="https://gist.github.com/14paxton/58da1e0c108fa527c5ec1a770eefa683"> bin stream </a>
