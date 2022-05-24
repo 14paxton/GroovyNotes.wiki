@@ -235,7 +235,14 @@ params is a Map, so you can use params.containsKey(keyYourWanting):
 
 map.subMap() method. Use list or range of keys to find from a map
 
-change key it.put('sourceId', it.remove('id'))
+### change a key in a map
+   List<String> keys = new ArrayList<>(runMap.keySet())
+
+   keys.each {key ->
+      if(testMap.get(key)){
+          runMap.put("${testMap[key]}", runMap.remove(key))
+       }
+   }
 
  
 
