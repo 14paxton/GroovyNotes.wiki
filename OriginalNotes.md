@@ -254,7 +254,7 @@ def replacedTxt = txt.replaceAll(/.\*(\\d{2}-\\d{2}-\\d{4}).\*(Gr.\*)./)
     -   If you want original elements and modified elements in same
         collection
 
-    -   ![](/Users/bpaxton/WebstormProjects/core-client/media/image1.png){width="4.576818678915136in"
+    -   ![](/Users/bpaxton/IdeaProjects/tbcore/media/image1.png){width="4.576818678915136in"
         height="0.8664665354330708in"}
 
 -   List.collate(size)
@@ -484,9 +484,9 @@ Paginate
 
     -   Max(2, 3) returns the max of the 2 arguments, returns 2
 
-**[Creating and Formatting Dates]{.underline}**
+## **[Creating and Formatting Dates]**
 
-**[USE java LocalDate]{.underline}**
+### **[USE java LocalDate]**
 
 <https://www.javatpoint.com/java-localdate>
 
@@ -538,10 +538,8 @@ newDate.isBefore(LocalDateTime.*now*().truncatedTo(ChronoUnit.*MINUTES*))
 
 -   USING Calendar
 
--   
-![image](https://user-images.githubusercontent.com/26972590/165259340-4c3ac82e-8a6a-4167-83fd-cb067de16100.png)
-
-
+-   ![](/Users/bpaxton/IdeaProjects/tbcore/media/image2.png){width="5.40625in"
+    height="1.5625in"}
 
 -   Using Java8 Instant
 
@@ -553,7 +551,7 @@ newDate.isBefore(LocalDateTime.*now*().truncatedTo(ChronoUnit.*MINUTES*))
 
     -   
 
-**[Object Extensions]{.underline}**
+**[Object Extensions]**
 
 -   peter.invokeMethod("walk", 10)
 
@@ -634,6 +632,118 @@ newDate.isBefore(LocalDateTime.*now*().truncatedTo(ChronoUnit.*MINUTES*))
 ```{=html}
 <!-- -->
 ```
+-   **[HTTPBuilder]{.underline}**
 
-![](/Users/bpaxton/WebstormProjects/core-client/media/image3.png){width="6.5in"
+-   get file-
+
+-   
+
+def getAttachments(documentObject, authToken) {\
+def uri =
+StringUtils.*replaceEach*(*config*.externalResource.documents.documentDownloadUrlURI,\
+\[\'@@clientSetupId@@\', \"@@documentId@@\"\] as String\[\],\
+\[\"\${documentObject?.clientSetupId}\",\"\${documentObject?.id}\"\] as
+String\[\])\
+\
+def httpResponse = awsDocumentHTTPBuilder(authToken, uri)\
+if (httpResponse?.pass) {\
+*log*.debug(\"retrieved download url for
+\${documentObject?.originalFileName}\")\
+return \[name: \"\${documentObject?.originalFileName}\", downloadUrl:
+httpResponse?.jsonData?.downloadUrl\]\
+}\
+else {\
+*log*.debug \"Failed to get download url for
+\${documentObject?.originalFileName}\"\
+*log*.error \"\${httpResponse?.response?.statusLine}\"\
+*log*.debug \"Response json: \${httpResponse?.jsonData}\"\
+def headersString\
+httpResponse?.response?.headers?.each {\
+headersString += \"\${it.name} : \${it.value}\"\
+}\
+*log*.error \"HTTP Response Headers \${headersString}\"\
+return null\
+}\
+}\
+\
+def awsDocumentHTTPBuilder(authToken, uriString, def uriParameterMap =
+null) {\
+def result = \[pass: false, response: \'\', jsonData: \'\'\]\
+def target = *config*.externalResource.documents.url\
+def builder = new HTTPBuilder(target)\
+CoreUtils.*acceptUnsecureCert*(builder)\
+\
+builder.request(Method.*GET*) {\
+headers\[\'Authorization\'\] = \"Bearer \${authToken}\"\
+requestContentType = ContentType.*ANY\
+*headers.Accept = \'application/octet-stream, application/json,
+text/plain, \*/\*\'\
+uri.path = uriString\
+uri.query = uriParameterMap\
+*log*.info \"Sending documents request to uri:\${builder?.uri}, path:
+\${uriString}, queryparams: \${uriParameterMap}\"\
+response.success = { resp, json -\>\
+*log*.info \"Documents Response status from API call :
+\${resp.responseBase} \"\
+result.pass = true\
+result.response = resp\
+result.jsonData = json\
+}\
+response.failure = { resp, json -\>\
+result.pass = false\
+result.response = resp\
+result.jsonData = json\
+*log*.error \"Failed in awsDocumentHTTPBuilder to fetch documents
+\${resp?.responseBase}\"\
+}\
+}\
+\
+return result\
+}
+
+-   
+
+def getAttachments(attachments, uniqueTempDirName){\
+*//max size for sending with PostMark 4MB\
+*def maxAttachmentsSize = 4194304\
+def totalAttachmentSize = 0\
+def attachmentList = \[\]\
+\
+try {\
+def tempDir = new File(\"\$uniqueTempDirName\")\
+tempDir.mkdir()\
+\
+*log*.info(\"temp sub dir created for attachments \$uniqueTempDirName,
+Current Path \${tempDir?.absolutePath}\")\
+\
+attachments.each {\
+*log*.debug(\"getting and encoding file for attachment \${it.name}\")\
+File file = new File(\"\${uniqueTempDirName}/\${it.name}\")\
+FileOutputStream fos = new FileOutputStream(file)\
+fos.write(new URL(it.downloadUrl).getBytes())\
+fos.close()\
+\
+if(file.size() + totalAttachmentSize \<= maxAttachmentsSize){\
+def encodedFile = file.bytes.encodeBase64().toString()\
+attachmentList \<\< \[Name: \"\${it.name}\", Content: encodedFile,
+ContentType: \'application/octet-stream\'\]\
+totalAttachmentSize += file.size()\
+}\
+\
+file.delete()\
+return true\
+}\
+\
+tempDir.delete()\
+}\
+catch (def e) {\
+*log*.error(\"error creating/ encoding file for attachment\", e)\
+}\
+\
+return attachmentList\
+}
+
+-   
+
+![](/Users/bpaxton/IdeaProjects/tbcore/media/image3.png){width="6.5in"
 height="4.2027777777777775in"}
