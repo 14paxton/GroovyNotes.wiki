@@ -8,25 +8,43 @@ MY ENUM CHECK
 
 ## Enum Example
 ```groovy
-enum NotificationType {
+enum UserGroupType {
+	MYSAVEDGROUP('My Saved Group', 50, 1),
+	RESULTGROUP('Result Group', 50, Double.POSITIVE_INFINITY),
+	RESULT_COMPARE("Comparing Individual with Group",50, Double.POSITIVE_INFINITY),
+	GROUP_COMPARE("Comparing Two or more Groups",50, Double.POSITIVE_INFINITY),
+	GROUPDEFAULT("default",50, Double.POSITIVE_INFINITY)
 
-    ASSESSMENT_ORDER_EMAIL_NOTIFICATION("ASSESSMENT_ORDER_EMAIL_NOTIFICATION"),
-    P2P_ORDER_EMAIL_NOTIFICATION_SCHEDULED("P2P_ORDER_EMAIL_NOTIFICATION_SCHEDULED"),
+	final String value
+	final int limit
+	final int max
 
-    final String value
+    UserGroupType(String value) {
+		this.value = value
+		this.limit = 0
+		this.max = 0
+	}
 
-    NotificationType(String value) {
-        this.value = value
+	UserGroupType(String value, limit, max) {
+		this.value = value
+		this.limit = limit
+		this.max = max
+	}
+
+    static def canDelete = EnumSet.of(RESULTGROUP, RESULT_COMPARE, GROUP_COMPARE, GROUPDEFAULT)
+    boolean isDeletableType()
+    {
+        return canDelete.contains(this) ;
     }
+
 
     String toString() {
-        value
-    }
-    String getKey() {
-        name()
-    }
+		value
+	}
 
-    static def notificationTypesForP2P = EnumSet.of(ASSESSMENT_ORDER_EMAIL_NOTIFICATION, P2P_ORDER_EMAIL_NOTIFICATION_SCHEDULED)
+	String getKey() {
+		name()
+	}
 
 }
 ```
