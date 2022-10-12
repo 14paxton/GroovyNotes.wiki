@@ -9,3 +9,10 @@
 
 ## Use HTTP builder to add attachment to an email from an S3 bucket
 <a href="https://gist.github.com/14paxton/1fa8f703b708b9488408c9217a83b3a9"> http builder </a>
+
+## JSON object to map
+```groovy
+    HashMap<String, Object> ftpMapBody = new ObjectMapper().readValue(ftpJSONBody, HashMap.class);
+        def slurper = new JsonSlurper()
+        def result = slurper.parseText(ftpJSONBody)
+```
