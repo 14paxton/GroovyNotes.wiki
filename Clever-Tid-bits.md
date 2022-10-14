@@ -12,7 +12,13 @@
 
 ## JSON object to map
 ```groovy
-    HashMap<String, Object> ftpMapBody = new ObjectMapper().readValue(ftpJSONBody, HashMap.class);
-        def slurper = new JsonSlurper()
-        def result = slurper.parseText(ftpJSONBody)
+    import com.fasterxml.jackson.databind.ObjectMapper
+
+HashMap<String, Object> returnVal = new ObjectMapper().readValue(response.json.toString(), HashMap.class);
+def slurper = new groovy.json.JsonSlurper()
+Map<String, Object> result = slurper.parseText(ftpJSONBody) as Map<String, Object>
+def paramMap = new grails.web.servlet.mvc.GrailsParameterMap(result, request)
+def cmdObj = new IntegrationCommand(paramMap) as JSON
+ HashMap<String, Object> expected = new ObjectMapper().readValue(cmdObj.toString(), HashMap.class);
+expected
 ```
