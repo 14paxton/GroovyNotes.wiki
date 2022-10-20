@@ -1,12 +1,13 @@
-## Check Enum Availability
-MY ENUM CHECK
+# Check Enum Availability
+## MY ENUM CHECK
 
  ```groovy
           def assessmentType = AssessmentType.getEnumConstants().find { it.key.toLowerCase() == securityParamMap.get('assessmentType').toLowerCase() }
 
 ```
 
-## Enum Example
+# Enum Example
+## Enum with EnumSet
 ```groovy
 enum UserGroupType {
 	MYSAVEDGROUP('My Saved Group', 50, 1),
@@ -47,4 +48,49 @@ enum UserGroupType {
 	}
 
 }
+```
+
+## Enum with static method
+```groovy
+public enum ColorEnum {
+    WHITE('white', 'White is mix of all colors'),
+    BLACK('black', 'Black is no colors'),
+    RED('red', 'Red is the color of blood')
+ 
+    final [String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) id;
+    final [String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) desc;
+    static final [Map](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+map) map 
+ 
+    static {
+        map = [:] as [TreeMap](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+treemap)
+        values().each{ color -> 
+            println "id: " + color.id + ", desc:" + color.desc
+            map.put(color.id, color)
+        }
+ 
+    }
+ 
+    private ColorEnum([String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) id, [String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) desc) {
+        this.id = id;
+        this.desc = desc;
+    }
+ 
+    static getColorEnum( id ) {
+        map[id]
+    }
+}
+ 
+ 
+MainTest.groovy
+
+ 
+package com.makble.testgdk
+ 
+println ColorEnum.values().size()
+println ColorEnum.getColorEnum('white')
+println ColorEnum.WHITE.desc
+ 
+// values return array of all enums defined in ColorEnum
+println ColorEnum.values().getClass()
+
 ```
