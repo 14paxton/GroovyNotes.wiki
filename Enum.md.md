@@ -82,9 +82,6 @@ public enum ColorEnum {
  
  
 MainTest.groovy
-
- 
-package com.makble.testgdk
  
 println ColorEnum.values().size()
 println ColorEnum.getColorEnum('white')
