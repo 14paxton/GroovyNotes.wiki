@@ -70,7 +70,7 @@ public enum ColorEnum {
  
     }
  
-    private ColorEnum([String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) id, String desc) {
+    private ColorEnum(String id, String desc) {
         this.id = id;
         this.desc = desc;
     }
