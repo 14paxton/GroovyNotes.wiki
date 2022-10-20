@@ -57,12 +57,12 @@ public enum ColorEnum {
     BLACK('black', 'Black is no colors'),
     RED('red', 'Red is the color of blood')
  
-    final [String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) id;
-    final [String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) desc;
-    static final [Map](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+map) map 
+    final String id;
+    final String desc;
+    static final Map map 
  
     static {
-        map = [:] as [TreeMap](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+treemap)
+        map = [:] as TreeMap
         values().each{ color -> 
             println "id: " + color.id + ", desc:" + color.desc
             map.put(color.id, color)
@@ -70,7 +70,7 @@ public enum ColorEnum {
  
     }
  
-    private ColorEnum([String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) id, [String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) desc) {
+    private ColorEnum([String](http://www.google.com/search?hl=en&q=allinurl%3Adocs.oracle.com+javase+docs+api+string) id, String desc) {
         this.id = id;
         this.desc = desc;
     }
