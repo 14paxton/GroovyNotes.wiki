@@ -40,3 +40,33 @@ class BaseObject {
       `test.metaClass.methods.each{ method -> if (method.name == ‘thismethod’) method.invoke(arg)}`
 ##  check if method exists
   ` object.respondsTo(methodName)     `
+
+# Class object -- reflection
+## dynamically create class
+```java
+Class<?> clazz = Class.forName("java.util.Date");
+Object date = clazz.newInstance();
+```
+
+```java
+Class<?> clazz = Class.forName("com.foo.MyClass");
+Constructor<?> constructor = clazz.getConstructor(String.class, Integer.class);
+Object instance = constructor.newInstance("stringparam", 42);
+```
+
+```groovy
+def p3 = Class.forName("Person").newInstance()
+assert p3
+```
+
+> using groovy classLoader
+```groovy
+def instance = this.class.classLoader.loadClass( 'Item', true, false )?.newInstance()
+```
+
+> possible errors
+1) the JVM can't find or can't load your class
+2) the class you're trying to instantiate doesn't have the right sort of constructors
+3) the constructor itself threw an exception
+4) the constructor you're trying to invoke isn't public
+5) a security manager has been installed and is preventing reflection from occurring
