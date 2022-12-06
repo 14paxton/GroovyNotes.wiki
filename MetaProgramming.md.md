@@ -27,6 +27,18 @@ class BaseObject {
 `   peter.invokeMethod(“walk”, 10)`
 
 # MetaProgramming
+## Create Class Prop Dynamically
+> code example from class constructor
+```groovy
+dynamicProperties.eachWithIndex { String newProp, Integer index ->
+                if (index < 4) {
+                    String propName = newProp.substring(1).replaceAll("\\s", "")
+                    String propNameCamelCased = Character.toString(newProp.charAt(0)).toUpperCase() + noWhite
+                    this.metaClass["get${propNameCamelCased}"] = raw.get(newProp)
+                }
+            }
+```
+
 ## to invoke a property dynamically
     ` obj[usrRequestedProperty], obj.”$usrRequestedProperty”`
 ##  iterate over an objects properties
