@@ -64,6 +64,22 @@ assert p3
 def instance = this.class.classLoader.loadClass( 'Item', true, false )?.newInstance()
 ```
 
+> ***Code Example***
+```groovy
+Class clazz = configMap.get(name)
+        Object typeConfigProps = wSConfigCommand.getProperty(name)
+        Object newInstance = clazz.newInstance([*: newClientOrderConfig.properties, *: typeConfigProps.properties] as Object)
+        newInstance.wSConfigType = type
+        newInstance.clientSetup = newClientSetup
+        def err = validatingClosure(newInstance)
+        if (err) {
+            returnObj.errors = [(err.name): err]
+        }
+        else {
+            returnObj = [(type.getKey()): newInstance.save(flush: true).id]
+        }
+```
+
 > possible errors
 1) the JVM can't find or can't load your class
 2) the class you're trying to instantiate doesn't have the right sort of constructors
